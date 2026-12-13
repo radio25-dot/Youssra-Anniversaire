@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-alabaster: #faf8f4;
+  --color-limestone: #f2eee6;
+  --color-ink: #1c1917;
+  --color-muted: #57534e;
+  --color-emerald-casa: #0e5a46;
+  --color-emerald-casa-hover: #0a4636;
+  --color-gold-casa: #c59b43;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf8f4;
+    color: #1c1917;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #faf8f4;
+    color: #1c1917;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    text-wrap: balance;
+  }
+}
+
+@keyframes float-balloon {
+  0% {
+    transform: translate3d(0, 110vh, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(18px, 45vh, 0) rotate(3deg);
+    opacity: 0.92;
+  }
+  92% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-14px, -25vh, 0) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+@keyframes burst-balloon {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7) rotate(-4deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.96;
+    transform: translate3d(8px, -16vh, 0) scale(1) rotate(2deg);
+  }
+  100% {
+    transform: translate3d(-16px, -115vh, 0) scale(1.02) rotate(-5deg);
+    opacity: 0;
+  }
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(32px, 105vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.animate-balloon-ambient {
+  animation: float-balloon var(--duration, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-balloon-burst {
+  animation: burst-balloon var(--duration, 7.5s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-petal-fall {
+  animation: petal-fall var(--duration, 5.5s) linear forwards;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-balloon-ambient,
+  .animate-balloon-burst,
+  .animate-petal-fall {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+/* Custom audio range slider */
+input[type="range"].casa-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].casa-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #e5e0d8;
+}
+
+input[type="range"].casa-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px;
+  height: 16px;
+  width: 16px;
+  border-radius: 9999px;
+  background: #0e5a46;
+  border: 2px solid #faf8f4;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].casa-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].casa-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #e5e0d8;
+}
+
+input[type="range"].casa-slider::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 9999px;
+  background: #0e5a46;
+  border: 2px solid #faf8f4;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
